@@ -1,0 +1,19 @@
+# Рабочая конфигурация агента для Linux-ВМ.
+# Путь и маски контролируемых файлов задаются только здесь.
+watched:
+  root: /srv/config-guard/configs
+  masks:
+    - "*.conf"
+    - "*.ini"
+    - "*.cfg"
+
+state_dir: /var/lib/config-guard
+scan_interval_seconds: 5
+debounce_seconds: 0.5
+
+# Токен и chat_id берутся из переменных окружения (EnvironmentFile systemd).
+# В репозитории и YAML секретов нет.
+telegram:
+  enabled: true
+  token_env: TELEGRAM_BOT_TOKEN
+  chat_id_env: TELEGRAM_CHAT_ID

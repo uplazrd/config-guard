@@ -1,0 +1,36 @@
+[Unit]
+Description=Config Guard - контроль изменений конфигурационных файлов Linux
+Documentation=file:/opt/config-guard/README.md
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=configguard
+Group=configguard
+WorkingDirectory=/opt/config-guard
+EnvironmentFile=-/etc/config-guard/config-guard.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/config-guard/.venv/bin/config-guard --config /etc/config-guard/config.yaml run
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+
+# Ограничение прав службы: запись только в state_dir, учебный каталог только для чтения.
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadWritePaths=/var/lib/config-guard
+ReadOnlyPaths=/srv/config-guard/configs
+
+[Install]
+WantedBy=multi-user.target
